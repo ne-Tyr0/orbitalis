@@ -3,7 +3,6 @@ import os
 import time
 import msvcrt
 
-from matplotlib.pylab import number
 G = 6.67430e-11
 MAX_ATTEMPTS = 3
 
