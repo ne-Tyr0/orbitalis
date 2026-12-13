@@ -196,10 +196,10 @@ def play_game():
 	mission_number = 1
 
 	print("Scoring:")
-	print("  0-2% difference   PERFECT ORBIT   +100")
-	print("  2-5% difference   STABLE ORBIT      +75")
-	print("  5-10% difference  UNSTABLE ORBIT    +40")
-	print("  Over 10%          MISSION FAILED      0")
+	print("  0-2% difference    PERFECT ORBIT     +100")
+	print("  >2-5% difference   STABLE ORBIT      +75")
+	print("  >5-10% difference  UNSTABLE ORBIT    +40")
+	print("  >10% difference    MISSION FAILED     0")
 	print("=" * 42)
 	print("\nget ready to launch!\n")
 	time.sleep(3)
