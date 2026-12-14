@@ -175,7 +175,7 @@ def merge(left, right):
 def merge_sort(records):
 	"""Return a new list of records sorted best-first."""
 	if len(records) <= 1:
-		return records
+		return records.copy()
 	middle = len(records) // 2
 	left = merge_sort(records[:middle])
 	right = merge_sort(records[middle:])
