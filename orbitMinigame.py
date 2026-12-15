@@ -278,7 +278,7 @@ def linear_search(records, player_name):
 	positions (indexes) of all records whose name matches player_name."""
 	found = []
 	for index in range(len(records)):
-		if records[index]["name"] == player_name:
+		if records[index]["name"].casefold() == player_name.casefold():
 			found.append(index)
 	return found
 
