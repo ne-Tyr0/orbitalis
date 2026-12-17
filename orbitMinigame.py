@@ -49,7 +49,7 @@ def read_velocity():
 		answer = input("Enter launch velocity in km/s: ").strip()
 		try:
 			velocity = float(answer)
-			if velocity <= 0:
+			if not math.isfinite(velocity) or velocity <= 0:
 				raise ValueError
 			return velocity
 		except ValueError:
