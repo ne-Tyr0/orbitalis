@@ -31,6 +31,9 @@ LEADERBOARDS = {
 	"Venus": [],
 }
 
+SORTED_LEADERBOARDS = {
+    board_name: None for board_name in LEADERBOARDS
+}
 
 def orbital_velocity(body_name, altitude_km):
 	"""Return circular orbital velocity in km/s."""
@@ -134,7 +137,6 @@ def format_time(seconds):
 	secs, hundredths = divmod(leftover, 100)
 	return f"{minutes:02d}:{secs:02d}.{hundredths:02d}"
 
-
 def record_run(board_name, player_name, score, run_time):
 	"""Add one run to a leaderboard. Failed runs (score 0) are not recorded."""
 	if score == 0:
@@ -142,6 +144,7 @@ def record_run(board_name, player_name, score, run_time):
 	record = {"name": player_name, "score": score, "time": run_time}
 	LEADERBOARDS[board_name].append(record)
 
+	SORTED_LEADERBOARDS[board_name] = None  # Invalidate cached sorted list
 
 def comes_before(a, b):
 	"""Return True if record a should be ranked at or above record b."""
@@ -181,6 +184,11 @@ def merge_sort(records):
 	right = merge_sort(records[middle:])
 	return merge(left, right)
 
+def get_sorted_leaderboard(board_name):
+	"""Return cached sorted records, sorting only when necessary."""
+	if SORTED_LEADERBOARDS[board_name] is None:
+		SORTED_LEADERBOARDS[board_name] = merge_sort(LEADERBOARDS[board_name])
+	return SORTED_LEADERBOARDS[board_name]
 
 def play_game():
 
@@ -260,7 +268,7 @@ def show_leaderboard(board_name):
 	print(title.center(42))
 	print("=" * 42)
 
-	ranked = merge_sort(LEADERBOARDS[board_name])
+	ranked = get_sorted_leaderboard(board_name)
 	if len(ranked) == 0:
 		print("No records yet.")
 	else:
@@ -293,7 +301,7 @@ def search_player():
 
 	total_found = 0
 	for board_name in LEADERBOARDS:
-		ranked = merge_sort(LEADERBOARDS[board_name])
+		ranked = get_sorted_leaderboard(board_name)
 		positions = linear_search(ranked, player_name)
 		for index in positions:
 			record = ranked[index]
