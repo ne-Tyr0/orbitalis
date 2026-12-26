@@ -284,8 +284,8 @@ def linear_search(records, player_name):
 	"""Linear search: check every record in order and return the
 	positions (indexes) of all records whose name matches player_name."""
 	found = []
-	for index in range(len(records)):
-		if records[index]["name"].casefold() == player_name.casefold():
+	for index, record in enumerate(records):
+		if record["name"].casefold() == player_name.casefold():
 			found.append(index)
 	return found
 
