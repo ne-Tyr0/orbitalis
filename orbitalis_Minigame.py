@@ -273,7 +273,7 @@ def show_leaderboard(board_name):
 		print("No records yet.")
 	else:
 		rank = 1
-		for ranked, record in enumerate(ranked, start=1):
+		for rank, record in enumerate(ranked, start=1):
 			print(f"{rank}. {record['name']} | SCORE: {record['score']} | {format_time(record['time'])}")
 
 	print("\nPress any key to return...")
