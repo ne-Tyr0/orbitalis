@@ -201,7 +201,6 @@ def play_game():
 	time.sleep(4)
 
 	score = 0
-	mission_number = 1
 
 	print("Scoring:")
 	print("  0-2% difference    PERFECT ORBIT     +100")
@@ -225,7 +224,7 @@ def play_game():
 	# (same rule as a single mission).
 	total_time = 0
 
-	for mission in MISSIONS:
+	for mission_number, mission in enumerate(MISSIONS, start=1):
 		points, mission_time = play_mission(mission_number, mission)
 		# Each full-game mission also counts on that body's own board.
 		record_run(mission["body"], player_name, points, mission_time)
